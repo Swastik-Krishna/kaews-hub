@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#892c36">
+<title>KAEWS Chronicle | Volunteer &amp; Event Hub</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/vendor/lenis.css">
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header class="paper frame">
+  <div class="edition"><span>THE CAMPUS ANIMAL WELFARE EDITION</span><span>EST. BY STUDENTS · FOR ANIMALS</span><a href="#login" id="account">Volunteer login <span aria-hidden="true">↗</span></a></div>
+  <a class="masthead" href="#home" aria-label="KAEWS Chronicle home"><span class="mast-title">KAEWS <span>Chronicle</span></span><span class="motto"><span></span> The Volunteer &amp; Event Hub <span></span></span></a>
+  <nav aria-label="Sections">
+    <a href="#home">Front Page</a><a href="#events">Events</a><a href="#tasks">Head</a><a href="#reports">Rescue Log</a><a href="#dashboard">Dashboard</a><a href="#forms">Forms</a><a href="#notices">Notices</a>
+  </nav>
+  <div id="recruitment-banner" hidden></div>
+</header>
+<p class="visually-hidden" id="page-loading" role="status">Opening the Chronicle…</p>
+<main class="frame" id="main" tabindex="-1" aria-busy="true">
+  <div class="loading-layout loading-home" aria-hidden="true">
+    <div class="skeleton-brand">
+      <div class="skeleton-logos"><span class="skeleton"></span><span class="skeleton"></span></div>
+      <span class="skeleton skeleton-title"></span><span class="skeleton skeleton-line"></span>
+    </div>
+    <div class="skeleton-grid">
+      <div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div>
+    </div>
+  </div>
+</main>
+<footer class="frame footer"><a href="#home">KAEWS Chronicle</a><div id="footer-social" class="social-links" aria-label="Social handles"></div><a href="/api/docs">API reference ↗</a></footer>
+<dialog id="dialog" aria-labelledby="dialog-title" data-lenis-prevent></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

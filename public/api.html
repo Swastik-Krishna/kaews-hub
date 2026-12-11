@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>KAEWS | REST API</title><link rel="stylesheet" href="/styles.css"></head>
+<body><main class="frame page">
+<header class="page-head"><div><p class="kicker">KAEWS Chronicle</p><h1>REST API</h1><p>Endpoints for the volunteer and event hub.</p></div><a class="btn outline" href="/">Front Page →</a></header>
+<p>JSON writes use <code>Content-Type: application/json</code>. Sign-in sets the <code>kaews</code> session cookie. Errors return an HTTP status and an <code>error</code> string.</p>
+<p class="switch"><a class="text-link" href="/api/openapi.json">OpenAPI 3.1 specification ↓</a></p>
+<div class="list dispatch">
+<article class="entry"><div><h2>Accounts</h2><p><code>GET /api/session</code> returns the current account and enabled services.
+<code>POST /api/auth/signup</code> creates a volunteer with name, email, and password.
+<code>POST /api/auth/login</code> signs in with email and password.
+<code>POST /api/auth/logout</code> ends the session.
+<code>GET /api/members</code> lists members for core members and admins.
+<code>PATCH /api/members/{id}</code> assigns an account role. Admin only.
+<code>PATCH /api/members/{id}/office</code> assigns or clears a leadership position. Admin only.</p></div></article>
+<article class="entry"><div><h2>Events and check-in</h2><p><code>GET /api/events</code> lists events, their stored status, capacity, and the signed-in account’s registration.
+<code>POST /api/events</code> schedules an upcoming event. Requires a President or Vice President account with the Admin role.
+<code>PATCH /api/events/{id}</code> edits an upcoming event before it starts or receives a check-in. Same access as scheduling.
+<code>PATCH /api/events/{id}/status</code> marks an upcoming event completed or cancelled. Same access as scheduling.
+<code>POST /api/events/{id}/register</code> reserves a slot for the signed-in event admin before the event starts.
+<code>GET /api/events/{id}/qr</code> returns the member’s QR ticket as SVG.
+<code>POST /api/events/check-in</code> records attendance using a ticket code. Same access as scheduling.</p></div></article>
+<article class="entry"><div><h2>Legacy drive entries</h2><p><code>GET /api/reports</code> lists visible drive records.
+<code>POST /api/reports</code> files a drive entry with an optional image data URL.
+<code>GET /api/reports/{id}/photo</code> returns the attached drive image to the reporter or a coordinator.
+<code>PATCH /api/reports/{id}</code> updates drive status. Core or Admin only.</p></div></article>
+<article class="entry"><div><h2>Event galleries</h2><p><code>GET /api/events/{id}/media</code> lists media attached to a completed event.
+<code>POST /api/events/{id}/media?filename={filename}</code> accepts the raw JPEG, PNG, WebP, GIF, MP4, or WebM file after completion. Requires a President or Vice President account with the Admin role. The size limit is 8 MB for images and GIFs or 24 MB for videos.
+<code>GET /api/events/{id}/media/{mediaId}</code> serves the public file and supports byte ranges.</p></div></article>
+<article class="entry"><div><h2>Head and domains</h2><p><code>GET /api/directory</code> lists leadership, domains, and visible contact details.
+<code>POST /api/domains</code> creates a domain as an Admin.
+<code>PATCH /api/domains/{id}</code> renames a domain as an Admin or its lead.
+<code>GET /api/directory/history</code> reads directory history as an Admin.
+<code>GET /api/directory/history/{id}</code> reads history for an authorized domain.
+<code>GET /api/domains/{id}/members</code> lists an authorized domain roster.
+<code>PUT /api/domains/{id}/members/{memberId}</code> changes a domain or position.
+<code>GET /api/directory/me</code> reads your saved directory contact details.
+<code>GET /api/directory/contacts/{id}</code> returns contact settings to an authorized editor.
+<code>PATCH /api/directory/contacts/{id}</code> changes contact details and visibility switches.
+<code>GET /api/directory/attendance/{id}</code> lists visible event check-ins for a member.</p></div></article>
+<article class="entry"><div><h2>Rescue Log</h2><p><code>GET /api/rescues</code> lists the rescue reports visible to the signed-in account.
+<code>POST /api/rescues</code> files a report in the reporter’s domain, with up to four photo data URLs.
+<code>PATCH /api/rescues/{id}</code> updates a report status for the domain lead or society leadership.
+<code>GET /api/rescues/{id}/photos/{photoId}</code> reads a rescue photo with report access.
+<code>GET /api/rescues/{id}/donation-qr</code> reads the case UPI QR with report access.
+<code>GET /api/donation-settings</code> reads the Admin-managed UPI settings.
+<code>PUT /api/donation-settings</code> updates the UPI settings as an Admin.</p></div></article>
+<article class="entry"><div><h2>Front page</h2><p><code>GET /api/front-page</code> returns the tagline and leadership cards.
+<code>PATCH /api/front-page/settings</code> saves the tagline. Admin only.
+<code>PATCH /api/front-page/leadership/{id}</code> edits a card. Omit photo to keep it, or send null to remove it. Admin only.
+<code>GET /api/front-page/leadership/{id}/photo</code> serves the supplied portrait when present.
+<code>GET /api/front-page/social</code> lists the front-page and Dashboard handles. Unconfirmed accounts have no URL.
+<code>PATCH /api/front-page/social/{id}</code> updates a handle and its confirmed platform. Admin only.</p></div></article>
+<article class="entry"><div><h2>Forms and recruitment</h2><p><code>GET /api/forms</code> lists forms and releases links by audience and open period.
+<code>POST /api/forms</code> adds a form as an Admin.
+<code>PATCH /api/forms/{id}</code> edits a form as an Admin.
+<code>GET /api/recruitment</code> returns a countdown for an eligible recruitment form.
+<code>GET /api/audiences</code> lists domains available to staff when choosing an audience.</p></div></article>
+<article class="entry"><div><h2>Notices and dashboard</h2><p><code>GET /api/notices</code> lists notices and Meet links visible to the requested audience.
+<code>POST /api/notices</code> publishes a notice with an audience and optional Meet link. Core or Admin only.
+<code>GET /api/notices/subscription</code> reads a member’s email preference.
+<code>POST /api/notices/subscription</code> changes that preference.
+<code>GET /api/dashboard</code> aggregates attendance, hours, and completed food drives.
+<code>GET /api/society-dashboard</code> returns society totals or the lead’s scoped domain totals.
+<code>GET /api/domains/{id}/metrics</code> reads recorded and reported figures for an authorized domain.
+<code>PUT /api/domains/{id}/metrics</code> saves reported totals for an authorized domain.
+<code>GET /api/social</code> lists public society social links.
+<code>PUT /api/social</code> replaces the social links as an admin or society officer.
+<code>GET /api/health</code> reports service availability.</p></div></article>
+</div></main></body></html>
